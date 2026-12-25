@@ -188,6 +188,3 @@ Every push or pull request to `main` automatically runs [`.github/workflows/ci.y
 
 ---
 
-## Author
-
-Built by **Chinmay Bhatt** — [GitHub](https://github.com/ChinmayBhattt/LeadFlow-AI-Business-Automation)
