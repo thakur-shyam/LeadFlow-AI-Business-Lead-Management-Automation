@@ -6,8 +6,11 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 load_dotenv()
 
-# Local dev ke liye default SQLite; production mein .env se PostgreSQL URL lega
-DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./leadflow.db")
+# Local dev ke liye default SQLite; Vercel serverless par /tmp writable hai (production mein PostgreSQL DATABASE_URL use karein)
+default_sqlite = (
+    "sqlite:////tmp/leadflow.db" if os.getenv("VERCEL") else "sqlite:///./leadflow.db"
+)
+DATABASE_URL = os.getenv("DATABASE_URL", default_sqlite)
 
 # SQLite ko check_same_thread=False chahiye, PostgreSQL ko nahi
 connect_args = {"check_same_thread": False} if DATABASE_URL.startswith("sqlite") else {}

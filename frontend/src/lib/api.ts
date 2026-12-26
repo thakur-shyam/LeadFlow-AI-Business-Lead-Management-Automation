@@ -1,6 +1,20 @@
 import type { Lead, LeadPayload } from "@/types/lead";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
+function getApiUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_URL) {
+    return process.env.NEXT_PUBLIC_API_URL;
+  }
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return "/api";
+  }
+  return "http://127.0.0.1:8000";
+}
+
+const API_URL = getApiUrl();
 const TOKEN_KEY = "leadflow_token";
 
 export interface AuthUser {
